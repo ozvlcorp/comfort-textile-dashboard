@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #faf8f5;
+    --bg-card: #f5f0e8;
+    --border: #dfd1b8;
+    --text: #2a2420;
+    --text-muted: #7d6a5a;
+    --accent: #b5714e;
+    --accent-light: #ede4d4;
+  }
+
+  body {
+    @apply bg-[#faf8f5] text-[#2a2420] antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+/* Fabric texture background */
+.fabric-bg {
+  background-color: #faf8f5;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(180,155,120,0.04) 3px,
+      rgba(180,155,120,0.04) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(180,155,120,0.04) 3px,
+      rgba(180,155,120,0.04) 4px
+    );
+}
+
+.card-shadow {
+  box-shadow: 0 1px 3px rgba(42,36,32,0.06), 0 4px 16px rgba(42,36,32,0.04);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up { animation: fadeUp 0.5s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+
+.stagger > * { opacity: 0; }
+.stagger > *:nth-child(1) { animation: fadeUp 0.5s ease 0.05s forwards; }
+.stagger > *:nth-child(2) { animation: fadeUp 0.5s ease 0.10s forwards; }
+.stagger > *:nth-child(3) { animation: fadeUp 0.5s ease 0.15s forwards; }
+.stagger > *:nth-child(4) { animation: fadeUp 0.5s ease 0.20s forwards; }
+.stagger > *:nth-child(5) { animation: fadeUp 0.5s ease 0.25s forwards; }
+.stagger > *:nth-child(6) { animation: fadeUp 0.5s ease 0.30s forwards; }
+.stagger > *:nth-child(7) { animation: fadeUp 0.5s ease 0.35s forwards; }
+.stagger > *:nth-child(8) { animation: fadeUp 0.5s ease 0.40s forwards; }
